@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vivek — Portfolio</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-0: #f5f7fb;
+      --bg-1: #ffffff;
+      --card: #ffffff;
+      --text: #1b2430;
+      --muted: #5b6b7a;
+      --primary: #2a72f4;
+      --primary-2: #0046ff;
+      --accent: #7c5cff;
+      --shadow: rgba(0,0,0,.12);
+    }
+
+    body {
+      font-family: 'Poppins', 'Inter', sans-serif;
+      margin: 0;
+      background: radial-gradient(1200px 600px at 10% -10%, rgba(124,92,255,.08), transparent 60%),
+                  radial-gradient(1000px 500px at 110% 10%, rgba(42,114,244,.10), transparent 60%),
+                  var(--bg-0);
+      color: var(--text);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    header {
+      background: linear-gradient(180deg, rgba(255,255,255,.95), rgba(255,255,255,.85));
+      padding: 20px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px var(--shadow);
+      backdrop-filter: saturate(140%) blur(6px);
+    }
+
+    nav a {
+      color: var(--muted);
+      margin: 0 12px;
+      text-decoration: none;
+      font-weight: 500;
+      position: relative;
+    }
+
+    nav a:hover { color: var(--primary); }
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0; bottom: -6px;
+      width: 0; height: 2px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      transition: width .25s ease;
+    }
+
+    nav a:hover::after { width: 100%; }
+
+    section {
+      padding: 50px 30px;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    h2 {
+      color: var(--primary);
+      margin-bottom: 15px;
+      letter-spacing: .3px;
+    }
+
+    .card {
+      background: var(--card);
+      padding: 20px;
+      border-radius: 14px;
+      box-shadow: 0 6px 22px var(--shadow);
+      margin: 15px;
+      flex: 1;
+      border: 1px solid rgba(0,0,0,.06);
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 34px rgba(0,0,0,.14);
+    }
+
+    .btn {
+      padding: 10px 16px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 15px;
+      box-shadow: 0 10px 22px rgba(0,70,255,.18);
+      transition: all .2s ease;
+      margin-top: 10px;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 28px rgba(0,70,255,.24);
+      filter: brightness(1.03);
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      background: var(--bg-1);
+      color: var(--muted);
+      margin-top: 40px;
+      border-top: 1px solid rgba(0,0,0,.08);
+    }
+
+    input, textarea {
+      padding: 10px;
+      width: 100%;
+      margin: 8px 0;
+      border-radius: 8px;
+      border: 1px solid rgba(0,0,0,.12);
+      background: #fff;
+      color: var(--text);
+      outline: none;
+      transition: border-color .2s ease, box-shadow .2s ease;
+    }
+
+    input:focus, textarea:focus {
+      border-color: rgba(0,70,255,.45);
+      box-shadow: 0 0 0 4px rgba(0,70,255,.12);
+    }
+
+    .avatar {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      border: 3px solid var(--primary);
+      object-fit: cover;
+      margin-right: 25px;
+      box-shadow: 0 6px 16px var(--shadow);
+      background: #eef3ff;
+    }
+
+    .flex { display: flex; flex-wrap: wrap; align-items: center; }
+    .grid { display: flex; flex-wrap: wrap; gap: 20px; }
+    .center { text-align: center; }
+
+    section h2::after {
+      content: ""; display: block; width: 48px; height: 3px; margin-top: 8px;
+      background: linear-gradient(90deg, var(--primary), var(--accent)); border-radius: 2px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity .5s ease, transform .5s ease;
+    }
+
+    .reveal.in {
+      opacity: 1;
+      transform: none;
+    }
+
+    #toTop {
+      position: fixed; right: 18px; bottom: 18px; width: 42px; height: 42px;
+      border: none; border-radius: 50%; cursor: pointer; display: grid; place-items: center;
+      color: #fff; background: linear-gradient(135deg, var(--primary), var(--accent));
+      box-shadow: 0 10px 20px rgba(0,0,0,.18); opacity: 0; pointer-events: none; transform: translateY(10px);
+      transition: all .25s ease; z-index: 200;
+    }
+
+    #toTop.show {
+      opacity: 1; pointer-events: auto; transform: none;
+    }
+
+    html { scroll-padding-top: 72px; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Vivek’s Portfolio</h1>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- About Section -->
+  <section id="about" class="reveal">
+    <div class="card flex">
+      <img src="C:\Users\Shubham Hawale\Pictures\vivek\WhatsApp Image 2025-09-22 at 22.31.10_9d8de4b0.jpg" alt="Vivek" class="avatar">
+      <div>
+        <h2>About Me</h2>
+        <p>Hi, I'm <b>Vivek</b> 👋 — an aspiring <b>Data Analyst</b> with an AIML background.</p>
+        <p>I enjoy working on impactful data-driven projects and creating intelligent solutions using AI and ML.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills" class="reveal">
+    <h2>Skills</h2>
+    <div class="grid" id="skillsList"></div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects" class="reveal">
+    <h2>Projects</h2>
+    <div class="grid" id="projectList"></div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="reveal">
+    <div class="card">
+      <h2>Contact Me</h2>
+      <form id="contactForm" style="display: flex; flex-direction: column;">
+        <label for="name">Your Name:</label>
+        <input type="text" id="name" placeholder="Enter your name" required>
+        <label for="email">Your Email:</label>
+        <input type="email" id="email" placeholder="Enter your email" required>
+        <label for="message">Your Message:</label>
+        <textarea id="message" placeholder="Type your message here..." rows="4" required></textarea>
+        <button class="btn" type="submit">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    © <span id="year"></span> Vivek. Built with HTML, CSS, JS
+  </footer>
+
+  <!-- Back to Top Button -->
+  <button id="toTop" aria-label="Back to top">↑</button>
+
+  <script>
+    // Skills List
+    const skills = ["HTML5", "CSS3", "JavaScript (ES6+)", "Python", "SQL", "React"];
+    const skillsList = document.getElementById("skillsList");
+    skills.forEach(skill => {
+      let div = document.createElement("div");
+      div.classList.add("card");
+      div.textContent = "💡 " + skill;
+      skillsList.appendChild(div);
+    });
+
+    // Projects List
+    const projects = [
+      {
+        title: "E-Complaint Box",
+        tech: "HTML, CSS, JS, PHP, MySQL",
+        desc: "An online platform to file and manage complaints for better transparency and quicker resolution."
+      },
+      {
+        title: "AI Health Management",
+        tech: "Python, TensorFlow, Flask",
+        desc: "AI-based system to predict health issues and manage medical records using ML algorithms."
+      }
+    ];
+    const projectList = document.getElementById("projectList");
+    projects.forEach(p => {
+      let div = document.createElement("div");
+      div.classList.add("card");
+      div.innerHTML = `<h3>${p.title}</h3><p><b>Tech:</b> ${p.tech}</p><p>${p.desc}</p>`;
+      projectList.appendChild(div);
+    });
+
+    // Contact Form
+    document.getElementById("contactForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const message = document.getElementById("message").value.trim();
+
+      if (name.length < 3) {
+        alert("⚠ Name must be at least 3 characters long");
+        return;
+      }
+      if (!email.includes("@")) {
+        alert("⚠ Invalid email address");
+        return;
+      }
+      if (message.length < 5) {
+        alert("⚠ Message is too short");
+        return;
+      }
+
+      alert("✅ Message sent successfully!");
+      document.cookie = `userEmail=${email}; max-age=3600; path=/`;
+    });
+
+    // Header hover effect
+    const header = document.querySelector("header");
+    header.addEventListener("mouseover", () => {
+      header.style.background = "linear-gradient(180deg, rgba(255,255,255,1), rgba(255,255,255,.9))";
+    });
+    header.addEventListener("mouseout", () => {
+      header.style.background = "linear-gradient(180deg, rgba(255,255,255,.95), rgba(255,255,255,.85))";
+    });
+
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Back to top button
+    const toTop = document.getElementById("toTop");
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 240) {
+        toTop.classList.add("show");
+      } else {
+        toTop.classList.remove("show");
+      }
+    });
+    toTop.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // Year
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
